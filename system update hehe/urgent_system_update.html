@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URGENT SYSTEM UPDATE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@400;700&family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: url('background.jpg') center/cover no-repeat fixed;
+            overflow-x: hidden;
+            color: #4a2c6d;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 620px;
+            margin: 30px auto;
+            padding: 40px 25px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(180, 140, 255, 0.25);
+            border: 8px solid #d8a8ff;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .penguin {
+            width: 180px;
+            height: 200px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0 auto 20px;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15));
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;   /* Brown Sugar style */
+            font-size: 2.8rem;
+            color: #9b4d96;
+            margin: 15px 0;
+        }
+
+        .scroll {
+            background: #f8eaff;
+            border: 5px solid #c8a0ff;
+            padding: 28px;
+            margin: 30px auto;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(155, 77, 150, 0.15);
+            font-size: 1.22rem;
+            line-height: 1.6;
+        }
+
+        button {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.7rem;
+            padding: 16px 50px;
+            margin: 12px 8px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(155, 77, 150, 0.2);
+        }
+
+        #yesBtn { background: #ff9ecd; color: white; }
+        #noBtn  { background: #b8e0ff; color: #4a2c6d; }
+
+        .thought {
+            position: absolute;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            font-size: 0.95rem;
+            color: #6b4e8a;
+            max-width: 170px;
+            text-align: center;
+            border: 2px solid #d8a8ff;
+            z-index: 10;
+        }
+
+        /* Loading Bar */
+        .loading-bar {
+            width: 100%;
+            height: 25px;
+            background: #f0e6ff;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 25px 0;
+            border: 3px solid #d8a8ff;
+        }
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9ecd, #9b4d96);
+            transition: width 0.15s linear;
+        }
+        .bpm {
+            font-size: 1.1rem;
+            color: #ff6bb5;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="snow"></div>
+
+    <!-- Intro Screen -->
+    <div class="container" id="introScreen">
+        <div class="penguin" id="introPenguin" style="background-image: url('penguin-normal.png');"></div>
+        <h1>URGENT SYSTEM UPDATE</h1>
+        <p style="font-size:1.3rem; margin:20px 0; line-height:1.5;">
+            <strong>WARNING:</strong> Your device has been compromised.<br>
+            Hacker: Kris
+        </p>
+        
+        <div class="scroll">
+            To regain full access, you must complete the recovery protocol.<br><br>
+            <em>Proceed only if you are Solene Jackson.</em>
+        </div>
+
+        <button onclick="startVerification()" style="background:#9b4d96; color:white; padding:18px 65px; font-size:1.55rem;">
+            Begin Recovery
+        </button>
+    </div>
+
+    <!-- Verification -->
+    <div class="container" id="verifyScreen" style="display:none;">
+        <div class="penguin" id="verifyPenguin" style="background-image: url('penguin-normal.png');"></div>
+        <h1>Identity Verification</h1>
+        <p style="font-size:1.85rem; margin:35px 0 30px;">Are you Solene Jackson?</p>
+        
+        <button onclick="verifyYes()" style="background:#9b4d96; color:white;">YES</button>
+        <button onclick="verifyNo()" style="background:#ff9999; color:white;">NO</button>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="container" id="loadingScreen" style="display:none;">
+        <div class="penguin" style="background-image: url('penguin-normal.png');"></div>
+        <h1>Processing Feelings...</h1>
+        <div class="loading-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+        <div class="bpm" id="bpmText">BPM: 82 ❤️</div>
+    </div>
+
+    <!-- Main Asking Screen -->
+    <div class="container" id="mainScreen" style="display:none;">
+        <div class="penguin" style="background-image: url('penguin-normal.png'); width:150px; height:170px;"></div>
+        <h1>Will you go out with me, cutie?</h1>
+        <p style="font-size:1.35rem; margin:25px 0; color:#6b4e8a;">(Kris coded this at 3am... please be gentle)</p>
+
+        <div>
+            <button id="yesBtn">YES!! 💖</button>
+            <button id="noBtn">no</button>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="container" id="successScreen" style="display:none;">
+        <div class="penguin" id="happyPenguin" style="background-image: url('penguin-happy.png'); width:200px; height:220px; transform:rotate(12deg);"></div>
+        <h1 style="color:#ff6bb5;">YAYYYY!!! 💕</h1>
+        
+        <div class="scroll" style="text-align:left;">
+            <strong>Sunday Evening Date Plan</strong><br><br>
+            📍 <strong>The Cozy Art Café</strong><br>
+            ⏰ 6:00 PM onwards<br><br>
+            • Fresh coffee & pastries<br>
+            • Air-dry clay sculpting<br>
+            • Painting session with fairy lights<br><br>
+            <em>Table already reserved.<br>I'll pick you up.</em>
+        </div>
+
+        <button onclick="window.location.reload()" style="background:#ff9ecd; color:white; padding:18px 60px; font-size:1.6rem;">
+            I'm In ❤️
+        </button>
+    </div>
+
+    <script>
+        // Snow Effect
+        function createSnowflake() {
+            const flake = document.createElement('div');
+            flake.textContent = ['❄️','❅','✽'][Math.floor(Math.random()*3)];
+            flake.style.position = 'fixed';
+            flake.style.fontSize = Math.random() * 24 + 14 + 'px';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.top = '-50px';
+            flake.style.opacity = Math.random() * 0.8 + 0.4;
+            flake.style.zIndex = 1;
+            document.body.appendChild(flake);
+
+            let y = -50;
+            const speed = Math.random() * 3 + 2.5;
+            const fall = setInterval(() => {
+                y += speed;
+                flake.style.top = y + 'px';
+                if (y > window.innerHeight + 50) {
+                    clearInterval(fall);
+                    flake.remove();
+                }
+            }, 30);
+        }
+        setInterval(createSnowflake, 80);
+
+        // Thought Bubbles
+        const thoughts = ["please say yes...", "i'm so nervous", "you're my favorite bug", "don't break my heart.exe"];
+        function showThought() {
+            const bubble = document.createElement('div');
+            bubble.className = 'thought';
+            bubble.textContent = thoughts[Math.floor(Math.random() * thoughts.length)];
+            bubble.style.left = (Math.random() * 45 + 25) + '%';
+            bubble.style.top = (Math.random() * 40 + 20) + '%';
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 2600);
+        }
+
+        // Loading Bar with Heartbeat
+        function startLoading() {
+            const progressBar = document.getElementById('progressBar');
+            const bpmText = document.getElementById('bpmText');
+            let progress = 0;
+            let bpm = 82;
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 8 + 4;
+                if (progress > 100) progress = 100;
+
+                progressBar.style.width = progress + '%';
+                bpm = Math.floor(82 + (progress / 3));
+                bpmText.textContent = `BPM: ${bpm} ❤️`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').style.display = 'none';
+                        document.getElementById('mainScreen').style.display = 'block';
+                    }, 800);
+                }
+            }, 120);
+        }
+
+        // Navigation
+        function startVerification() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('verifyScreen').style.display = 'block';
+        }
+
+        function verifyYes() {
+            document.getElementById('verifyScreen').style.display = 'none';
+            document.getElementById('loadingScreen').style.display = 'block';
+            startLoading();
+        }
+
+        function verifyNo() {
+            const verifyPenguin = document.getElementById('verifyPenguin');
+            verifyPenguin.style.backgroundImage = "url('penguin-angry.png')";
+            verifyPenguin.style.transform = "scale(1.12)";
+            alert("🐧 ANGRY PENGUIN MODE ACTIVATED!\n\nOnly Solene Jackson can proceed.");
+        }
+
+        // No Button Chaos
+        const noBtn = document.getElementById('noBtn');
+        let size = 1.7;
+        function chaosNo() {
+            size = Math.max(0.8, size - 0.18);
+            noBtn.style.fontSize = size + 'rem';
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 180);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            showThought();
+        }
+        noBtn.addEventListener('mouseenter', chaosNo);
+        noBtn.addEventListener('click', chaosNo);
+
+        // Yes Button + Success Thoughts
+        document.getElementById('yesBtn').addEventListener('click', () => {
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            launchConfetti();
+            setTimeout(showThought, 600);
+            setTimeout(showThought, 1400);
+        });
+
+        function launchConfetti() {
+            const colors = ['#ff9ecd', '#d8a8ff', '#9b4d96', '#b8e0ff'];
+            for (let i = 0; i < 160; i++) {
+                const c = document.createElement('div');
+                c.style.position = 'fixed';
+                c.style.width = '11px';
+                c.style.height = '11px';
+                c.style.background = colors[Math.floor(Math.random()*colors.length)];
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-30px';
+                c.style.zIndex = 999;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
